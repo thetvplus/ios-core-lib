@@ -1,0 +1,26 @@
+# Generated files
+*.exe
+*.o
+*.obj
+*.pdb
+*.dSYM/
+*.ipsw
+*.dmg
+*.aea
+*.bin
+*.asm
+*.zip
+__pycache__/
+*.py[cod]
+build/
+out/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.keystore
+*.pem
+*.key

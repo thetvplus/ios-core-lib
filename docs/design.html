@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="referrer" content="no-referrer">
+<title>界面设计图鉴 · ios-core-lib</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f5;color:#1b2025;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1432px;margin:auto;padding:0 4vw 36px}
+header,footer,.controls,.group,.tools,.link,.actions,.bar{display:flex;align-items:center}
+header,footer,.controls,.bar{justify-content:space-between}
+header{height:66px;border-bottom:1px solid #d7d9d9;font-size:14px}
+header b{display:flex;gap:12px;align-items:center;font:600 17px ui-monospace,Consolas,monospace;letter-spacing:-.6px}
+.logo{display:inline-block;width:25px;height:25px;border-radius:8px;transform:rotate(-12deg);background:linear-gradient(145deg,#3844fd,#80eff9);box-shadow:inset 0 0 0 1px #0155dd44}
+.logo:after{content:"";display:block;margin:5px;width:15px;height:15px;border:2px solid white;border-radius:50%;box-sizing:border-box}
+a{color:#235099;text-underline-offset:4px;text-decoration-thickness:1px}
+h1{font-size:clamp(34px,4vw,58px);letter-spacing:-.045em;line-height:1.2;margin:36px 0 12px;font-weight:680}
+p{margin:0;color:#50565d}
+.controls{margin:26px 0 16px;gap:14px;flex-wrap:wrap}
+button,input,label{font:inherit;cursor:pointer}
+button{border:0;background:none;color:inherit;padding:0;user-select:none;-webkit-user-select:none}
+button,a,label{touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1958ec;outline-offset:4px}
+.group{border-radius:24px;padding:4px;background:#e5e6e7}
+.group button{min-height:44px;padding:7px 19px;border-radius:23px;font-weight:550;color:#444d56}
+.group button[aria-pressed=true]{background:#222931;color:white;box-shadow:0 2px 6px #0a111220}
+.tools{flex-wrap:wrap;gap:18px;color:#40474f;font-size:14px}
+label{display:flex;align-items:center;gap:6px;min-height:44px}
+input{accent-color:#2456bd;margin:0}
+input[type=range]{width:108px}
+output{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.scene{position:relative;display:grid;place-items:center;height:clamp(252px,22vw,314px);isolation:isolate;overflow:hidden;border-radius:20px;background:#b1dff0;--ink:#12253c;--panel:#fffc;--bright:#0874db}
+.scenery{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.night .scenery{filter:hue-rotate(35deg) brightness(.44) saturate(1.4)}
+.scene:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #0c234112;pointer-events:none}
+.era{margin:17px 0 8px;font:12px/1.5 ui-monospace,Consolas,monospace;color:#4c5969}
+h2{font-size:22px;letter-spacing:-.035em;line-height:1.32;margin:0 0 10px}
+article p{font-size:14px;line-height:1.8}
+article{min-width:0}
+.sheet{width:84%;max-width:255px;color:var(--ink);background:var(--panel);box-shadow:0 12px 30px #041a3338;overflow:hidden}
+.player{padding:18px}
+.track{display:flex;align-items:center;gap:12px}
+.cover{width:54px;height:54px;flex-shrink:0;background:radial-gradient(circle at 68% 30%,#fff5b5 0 13%,transparent 14%),linear-gradient(145deg,transparent 50%,#403d7b 51% 64%,#181e4d 65%),linear-gradient(30deg,#39426a 30%,#fb8975 31%,#ffc070);border-radius:5px;box-shadow:0 3px 8px #24324b3b}
+.track strong,.track small{display:block;line-height:1.6}
+.track strong{font-size:18px;letter-spacing:-.5px}
+.track small{font-size:12px;opacity:.83}
+.meter{height:5px;background:#34465d36;border-radius:10px;position:relative;margin-top:17px;color:var(--bright)}
+.meter:before{content:"";display:block;height:100%;border-radius:inherit;width:var(--level);background:currentColor}
+.meter:after{content:"";position:absolute;width:11px;height:11px;top:50%;left:var(--level);transform:translate(-50%,-50%);background:currentColor;border-radius:50%}
+.actions{justify-content:space-evenly;margin:13px 0 -5px}
+.actions svg{height:22px;width:22px;fill:currentColor}
+.actions svg:nth-child(2){width:39px;height:39px;padding:7px;border-radius:50%}
+.bar{padding:12px;gap:8px;background:#a4b6ce29}
+.bar strong{font-size:13px}
+.dots{display:flex;gap:4px}
+.dots i{display:block;border-radius:50%;width:10px;height:10px;background:#ff605b;box-shadow:inset 0 0 0 1px #00112219}
+.dots i+i{background:#ffbd44}.dots i:last-child{background:#30c85e}
+.pair{display:flex;align-items:center;gap:2px}
+.pair svg{height:24px;width:27px;padding:5px;fill:currentColor}
+.pair .active{color:white;background:var(--bright);border-radius:6px}
+.files{display:grid;grid-template-columns:23% auto;height:116px;background:#fcfcfd;color:#17263c}
+.files aside{padding:18px 10px;background:#e1e9f1}
+aside b{display:block;background:#6b83a651;height:6px;margin-bottom:12px;border-radius:6px}
+aside b:first-child{background:#5488ec}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;padding:18px 10px}
+.items i{position:relative;margin:auto;width:32px;height:23px;border-radius:3px;background:linear-gradient(#8edcff,#42a3f8);box-shadow:inset 0 1px #fff9,0 1px 2px #236ea85c}
+.items i:before{content:"";position:absolute;left:0;top:-3px;width:14px;height:4px;border-radius:2px;background:#50b7ee}
+.list .items{grid-template-columns:1fr;gap:7px;padding:12px}
+.list .items i{margin:0;width:18px;height:12px}
+.list .items i:nth-child(n+6){display:none}
+.list .items i:after{content:"";position:absolute;left:28px;top:3px;background:#becddc;width:72px;height:5px;border-radius:4px}
+.speaker{width:54px;height:54px;fill:currentColor}
+.volume{display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:145px;height:145px;padding:14px;font-size:12px;font-weight:650}
+.volume .meter{margin:0;width:100%}
+.aqua .sheet{border:1px solid #344f67aa;border-radius:12px;background:repeating-linear-gradient(#ffffff63 0 1px,transparent 1px 3px),linear-gradient(#fcfcfd,#c6cfd4);box-shadow:inset 0 2px white,0 11px 18px #1524475c;text-shadow:0 1px white}
+.aqua .meter{height:8px;box-shadow:inset 0 2px 4px #1c253ab3,0 1px #fff;background:#8796a3}
+.aqua .meter:before,.aqua .actions svg:nth-child(2),.aqua .pair .active{background:linear-gradient(#80c3ff,#2786f2 49%,#0165d3 51%,#75d3ff);box-shadow:inset 0 1px 2px #004a8caa,0 1px white}
+.aqua .meter:after{background:linear-gradient(#fff,#c2cddd);border:1px solid #617789;height:15px;width:15px;box-shadow:0 2px 4px #1d2d3c52}
+.aqua .actions svg:nth-child(2){color:white;border:1px solid #31679b}
+.aqua .bar{background:linear-gradient(#f3f3f4,#b5bfcd);border-bottom:1px solid #98a5b1}
+.aqua .dots i{box-shadow:inset 0 2px 2px #ffffffad,inset 0 -2px 2px #0003,0 1px white}
+.aqua .volume{background:linear-gradient(#424952ee,#101a24e6);color:white;text-shadow:0 1px #131b25;box-shadow:inset 0 1px 1px #fff8,0 9px 17px #10253647}
+.flat .sheet{--ink:#14283d;--panel:#fffffff0;box-shadow:0 5px 14px #12376e22;border-radius:10px;backdrop-filter:blur(10px)}
+.flat .actions{color:#006ed6}.flat .track strong{font-weight:650}
+.flat .meter{height:3px}.flat .volume{border-radius:14px;--panel:#f6f9fbd9}
+.flat .volume .meter,.aqua .volume .meter{height:7px;mask:repeating-linear-gradient(90deg,#000 0 calc(6.25% - 1px),transparent calc(6.25% - 1px) 6.25%);color:inherit}
+.volume .meter:before{width:var(--segments)}
+.flat .volume .meter:after,.aqua .volume .meter:after{display:none}
+.modules .sheet{border-radius:21px;--panel:#f4f6fbdf;backdrop-filter:blur(19px) saturate(155%)}
+.modules .cover{border-radius:11px}.modules .meter{height:6px;color:#273649}
+.modules .actions svg:nth-child(2){background:#fff}
+.modules .bar{background:#ffffff8c}.modules .bar,.glass .bar{padding:15px 12px}
+.modules .files aside{background:#cbddeb}
+.modules .volume,.glass .volume{position:absolute;left:9%;width:41px;height:62%;border-radius:18px;padding:0;background:#12213699;color:#35435d}
+.fill{position:absolute;inset:auto 0 0;height:var(--level);background:white}
+.volume .fill+.speaker{width:23px;height:23px;position:absolute;bottom:12px;filter:drop-shadow(0 0 2px #fff)}
+.glass .sheet{--panel:linear-gradient(135deg,#fff9,#eef7ff87 52%,#fff9);--ink:#0b1c36;border-radius:30px;backdrop-filter:blur(14px) saturate(155%);box-shadow:inset 1px 1px 1px white,inset -1px -1px 2px #ffffffe0,inset 2px -3px 14px #ffffff68,0 10px 28px #0e213d3b}
+.glass .cover{border-radius:16px}.glass .meter{color:#142f56}
+.glass .actions svg:nth-child(2){background:#ffffffa8}
+.glass .pair{background:#ffffff8f;border-radius:20px;padding:2px}
+.glass .pair .active{border-radius:20px}
+.glass .files{background:transparent}
+.glass .items{background:#f9fcff;border-radius:17px 0 0}
+.glass .files aside{background:transparent}
+.glass .volume{border-radius:24px;background:#142a4a7d}
+.glass .fill{background:#f4fbffde;border-radius:3px}
+.modules .volume,.glass .volume{transform:translateY(var(--shift,0%)) scale(var(--squeeze,1),var(--stretch,1))}
+.solid .sheet,.solid .flat .sheet,.solid .modules .sheet,.solid .glass .sheet{background:#f4f6fa;color:#122439;backdrop-filter:none}
+.solid .modules .volume,.solid .glass .volume{background:#8494a7}
+.solid .fill{background:white}
+.solid .aqua .volume{text-shadow:none}
+.guide{margin-top:28px;border-top:1px solid #cdd1d4;display:grid;grid-template-columns:1fr 1.5fr;gap:28px;padding:23px 0}
+.guide h2{font-size:18px}
+.link{gap:12px;justify-content:space-between;background:#e9ecef;border-radius:9px;margin-bottom:7px;padding:7px 13px}
+.link b{min-width:75px;font-size:14px;color:#214d8c}
+.link{justify-content:flex-start;min-height:52px;font-size:14px}
+.duo{border-top:1px solid #cdd1d4;padding:24px 0;display:flex;align-items:center;flex-wrap:wrap;gap:24px}
+.duo figure{display:flex;align-items:center;gap:16px;flex:1 1 310px;margin:0;background:#152741;color:#fff;border-radius:20px;padding:20px}
+.duo svg{width:36%;max-width:124px}
+.duo figcaption{display:grid;gap:4px;font-size:14px;font-variant-numeric:tabular-nums}
+.duo figcaption b{font-size:18px}
+.duo>div{flex:2 1 430px}
+.duo .tools{gap:6px 17px;margin-top:8px}
+.duo select{font:inherit;min-height:38px;border:1px solid #848c97;background:white;border-radius:8px;padding:4px 8px;color:inherit}
+.duo input[type=range]{max-width:26vw}
+@media(pointer:coarse){.duo select,input{font-size:16px}.duo select,label,.group button{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.modules .volume,.glass .volume,button:active{transform:none}}
+footer{border-top:1px solid #d7d9d9;padding-top:18px;gap:15px;flex-wrap:wrap;font-size:13px;color:#555e68}
+[hidden]{display:none}
+@media(max-width:1110px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.guide{grid-template-columns:1fr}.scene{height:264px}}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:24px}.group button{font-size:14px;padding:8px 14px}.tools{gap:12px}.guide{gap:18px}header{height:56px}h1{margin-top:28px}main{padding:0 5vw 30px}.era{margin-top:12px}}
+@media(max-width:360px){.group button{padding-inline:9px}header{font-size:12px}header b{font-size:14px;gap:6px}}
+</style>
+<main>
+<header><b><span class="logo"></span>ios-core-lib</b><a href="https://github.com/thetvplus/ios-core-lib/blob/main/docs/design.md">设计原则与出处 ↗</a></header>
+<h1>界面设计图鉴</h1>
+<p>切换控件，比较四个时期的层级、材质和反馈。以各时期后期正式版为参照，图形为原创示意。版本核对至 2026-12-26。</p>
+<div class="controls">
+ <div class="group" role="group" aria-label="组件">
+  <button data-mode="player" aria-pressed="true">播放控制</button>
+  <button data-mode="window" aria-pressed="false">窗口工具栏</button>
+  <button data-mode="volume" aria-pressed="false">音量反馈</button>
+ </div>
+ <div class="tools">
+  <label id="level-wrap"><span id="level-name">进度</span><input type="range" min="0" max="100" value="63" id="level" aria-labelledby="level-name"><output for="level">63%</output></label>
+  <label id="state-wrap"><input type="checkbox" id="state"><span id="state-label">暂停</span></label>
+  <label><input type="checkbox" id="night">深色背景</label>
+  <label><input type="checkbox" id="solid">降低透明度</label>
+ </div>
+</div>
+<div class="grid" id="gallery"></div>
+<section class="guide"><div><h2>实现要点</h2><p id="advice"></p></div><div id="platforms" aria-live="polite"></div></section>
+<section class="duo" aria-labelledby="duo-title">
+ <figure>
+  <svg viewBox="0 0 120 120" aria-hidden="true" fill="none">
+   <circle id="track" cx="60" cy="60" r="48" stroke="#526881" stroke-width="7" pathLength="360"/>
+   <circle cx="60" cy="60" r="48" stroke="#79efce" stroke-width="7" id="charge" pathLength="100" transform="rotate(-90 60 60)"/>
+   <g id="wifi-mark" stroke="white" stroke-width="4" stroke-linecap="round">
+    <path d="M39 46 Q60 27 81 46 M46 53 Q60 41 74 53 M53 60 Q60 54 67 60"/>
+    <circle cx="60" cy="67" r="1.3"/>
+   </g>
+   <g id="signal" stroke="white" stroke-width="1.5"></g>
+   <text id="service" x="60" y="92" text-anchor="middle" font-size="17" fill="white"></text>
+  </svg>
+  <figcaption aria-live="polite" aria-atomic="true"><b id="line-status"></b><span id="wifi-status"></span><span id="power-status"></span></figcaption>
+ </figure>
+ <div>
+  <h2 id="duo-title">Duo 案例 · 组合状态栏</h2>
+  <p>外环表示电量，圆点表示当前线路的信号。切换线路或断开 Wi-Fi，观察哪些读数保持不变。</p>
+  <div class="tools">
+   <label>线路<select id="line"><option>主卡</option><option>副卡</option></select></label>
+   <label>蜂窝<select id="bars"><option value="-2">未知</option><option value="-1">无服务</option><option value="0">0 格</option><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option><option value="4">4 格</option></select></label>
+   <label><input type="checkbox" id="wifi" checked>Wi-Fi</label>
+   <label>电量<input type="range" id="battery" min="0" max="100" value="72"></label>
+   <label><input type="checkbox" id="unknown">电量未知</label>
+  </div>
+ </div>
+</section>
+<footer><span>独立设计研究，与 Apple Inc. 无关联。控件仅演示状态，不播放音频。</span><a href="https://github.com/thetvplus/ios-core-lib/tree/main/ios">组件源码 ↗</a></footer>
+</main>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <defs>
+  <linearGradient id="sky" x2=".25" y2="1"><stop stop-color="#79adf4"/><stop offset=".4" stop-color="#f9c4b0"/><stop offset=".75" stop-color="#fa7d5f"/><stop offset="1" stop-color="#743780"/></linearGradient>
+  <linearGradient id="hill" x2="1" y2=".3"><stop stop-color="#4f60a8"/><stop offset=".6" stop-color="#915fbb"/><stop offset="1" stop-color="#ff8683"/></linearGradient>
+  <linearGradient id="sea" x2=".25" y2="1"><stop stop-color="#397fe4"/><stop offset="1" stop-color="#212950"/></linearGradient>
+  <symbol id="wall" viewBox="0 0 300 310" preserveAspectRatio="xMidYMid slice">
+    <path fill="url(#sky)" d="M0 0h300v310H0z"/>
+    <circle cx="214" cy="93" r="59" fill="#ffefc2"/>
+    <path fill="url(#hill)" d="M0 94Q63 106 127 173T300 133V310H0Z"/>
+    <path fill="url(#sea)" d="M0 170C115 278 189 120 300 117V310H0Z"/>
+    <path fill="#183a87" d="M0 213Q125 184 197 217T300 220V310H0Z"/>
+    <path fill="#171e4a" d="M0 297Q189 281 300 199V310H0Z"/>
+  </symbol>
+  <path id="prev" d="M12 4v7L22 4v16l-10-7v7L1 12Z"/>
+  <path id="play" d="M5 3v18l16-9z"/><path id="pause" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+  <path id="tiles" d="M2 2h8v8H2zm12 0h8v8h-8zM2 14h8v8H2zm12 0h8v8h-8z"/>
+  <path id="rows" d="M2 3h20v3H2zm0 8h20v3H2zm0 8h20v3H2z"/>
+  <path id="sound" d="M1 9h4l6-5v16l-6-5H1zm13-2a6 6 0 0 1 0 10l-1-2q4-3 0-6zm3-4a10 10 0 0 1 0 18l-1-2q9-7 0-14Z"/>
+  <path id="mute" d="M1 9h4l6-5v16l-6-5H1zm13-1 3 3 3-3 1.5 1.5-3 3 3 3L20 17l-3-3-3 3-1.5-1.5 3-3-3-3z"/>
+ </defs>
+</svg>
+<script>
+const $ = id => document.getElementById(id);
+const eras = [
+ ['aqua','01   /   iOS 6.1.6 · OS X 10.9.5','拟物与 Aqua'],
+ ['flat','02   /   iOS 12.5.8 · macOS 10.15.8','扁平与层级'],
+ ['modules','03   /   iOS 18.7.13 · macOS 15.8.5','紧凑与模块'],
+ ['glass','04   /   iOS 27.3.1 · macOS 27.3.1','液态玻璃']
+];
+const modes = {
+ player:{
+  label:'暂停', range:'进度',
+  notes:['按钮高光和滑槽阴影提供触感线索。滑块、进度槽和背景分别表现可抓取、已播放和剩余。','减少按钮外框，用字重和强调色区分操作与曲目信息。留白维持三个动作的边界。','把封面、信息和控制收进同一模块。主动作保留一个明确的圆形落点。','让壁纸色彩进入同一层控制面。内部只用填充区分主动作，避免叠放玻璃。'],
+  advice:'拖动时只预览进度，松手时再检查曲目和播放能力。切歌或取消手势后，丢弃旧预览。',
+  android:'用当前播放器的可用命令决定能否跳转。切换曲目时使旧手势失效。',
+  web:'优先使用原生 range，支持键盘调节。进度用时间读出，避免只报百分比。'
+ },
+ window:{
+  label:'列表视图',
+  notes:['明暗边缘交代窗口边界，切换键用凹凸区分按下与抬起。','缩减工具栏装饰，靠对齐与强调色标出当前视图。给文件列表留出更大空间。','侧栏容纳较稳定的导航，工具成组。切换视图只改变内容区的排列。','窗口外框与分组控件用圆角呼应。侧栏保留环境色，文件仍放在稳定底色上。'],
+  advice:'用工具栏实际可用宽度决定何时收起文字。折叠和展开使用两个阈值，防止边界附近反复跳动。',
+  android:'父容器变窄时优先保留主动作和触区。不要只根据设备名称切换布局。',
+  web:'切换列表和网格时保留键盘焦点。工具收到焦点时应有可见轮廓。'
+ },
+ volume:{
+  range:'音量', label:'边缘拉伸',
+  notes:['深底中央框适合快速确认音量变化。音量降到零时，图标本身也应有变化。','中央提示框改用浅色面板。分段读数帮助判断剩余空间。','侧条让出内容中心，用填充高度显示当前值。收窄只改外观，保留触区。','高光勾勒外形，填充区保持稳定对比。这里借用玻璃设计语言示意侧条。'],
+  advice:'勾选“边缘拉伸”，把滑块拖到两端。侧条可以继续变形，音量读数始终在 0% 到 100% 之间。',
+  android:'使用真实的上下限。路由改变后重新读取范围，固定音量时禁用调整。',
+  web:'把按键和拖动交给同一个输入控件，静音状态同时提供文字或读屏说明。'
+ }
+};
+let mode = 'player';
+const values = {player:63, volume:63};
+const icon = (name,cls='') => '<svg class="'+cls+'" viewBox="0 0 24 24"><use href="#'+name+'"/></svg>';
+const meter = '<div class="meter"></div>';
+function sample(i) {
+ const changed = $('state').checked;
+ if(mode === 'player') return '<div class="sheet player"><div class="track"><div class="cover"></div><div><strong>潮汐之间</strong><small>Blue Hour</small></div></div>'+meter+
+  '<div class="actions">'+icon('prev')+icon(changed?'play':'pause')+'<span style="display:flex;transform:rotate(180deg)">'+icon('prev')+'</span></div></div>';
+ if(mode === 'window') return '<div class="sheet window"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><strong>收藏</strong><div class="pair">'+
+  icon('tiles',changed?'':'active')+icon('rows',changed?'active':'')+'</div></div><div class="files"><aside><b></b><b></b><b></b></aside><div class="items">'+'<i></i>'.repeat(6)+'</div></div></div>';
+ const speaker = icon('sound','speaker');
+ return '<div class="sheet volume">'+(i<2?'音量'+speaker+meter:'<div class="fill"></div>'+speaker)+'</div>';
+}
+function adjustLevel(){
+ const input = $('level').valueAsNumber;
+ const level = Math.min(100,Math.max(0,input));
+ const extra = (input-level)/100;
+ const style = $('gallery').style;
+ style.setProperty('--shift',-77*extra+'%');
+ style.setProperty('--stretch',1+.73*Math.abs(extra));
+ style.setProperty('--squeeze',1-(4/41)*Math.abs(extra)/.2);
+ $('gallery').style.setProperty('--level',level+'%');
+ $('gallery').style.setProperty('--segments',Math.round(level*16/100)*6.25+'%');
+ document.querySelector('output').value = level+'%';
+ $('level').setAttribute('aria-valuetext',level+'%'+(extra?'，边缘拉伸':''));
+ document.querySelectorAll('.speaker use').forEach(el=>el.setAttribute('href',level?'#sound':'#mute'));
+}
+function paint(){
+ const data = modes[mode];
+ const elastic = mode==='volume' && $('state').checked;
+ $('level').min = elastic?-20:0;
+ $('level').max = elastic?120:100;
+ $('gallery').classList.toggle('list',mode==='window' && $('state').checked);
+ $('gallery').innerHTML = eras.map(([style,version,name],i) =>
+  '<article><div class="scene '+style+'" aria-hidden="true"><svg class="scenery"><use href="#wall"/></svg>'+sample(i)+'</div>'+
+  '<div class="era">'+version+'</div><h2>'+name+'</h2><p>'+data.notes[i]+'</p></article>').join('');
+ adjustLevel();
+}
+function select(next) {
+ if(mode===next && $('gallery').childElementCount) return;
+ if(mode!=='window') values[mode]=Math.min(100,Math.max(0,$('level').valueAsNumber));
+ mode=next;
+ if(mode!=='window') $('level').value=values[mode];
+ const data=modes[mode];
+ document.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.mode===mode));
+ $('level-wrap').hidden=!data.range;
+ $('level-name').textContent=data.range || '';
+ $('state-wrap').hidden=!data.label;
+ $('state-label').textContent=data.label || '';
+ $('state').checked=false;
+ $('advice').textContent=data.advice;
+ $('platforms').innerHTML='<div class="link"><b>Android</b><span>'+data.android+'</span></div>'+
+  '<div class="link"><b>Web / 桌面</b><span>'+data.web+'</span></div>';
+ paint();
+}
+document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>select(btn.dataset.mode));
+$('level').oninput=adjustLevel;
+$('state').onchange=paint;
+for(const name of ['solid','night']) $(name).onchange=()=>document.body.classList.toggle(name,$(name).checked);
+select('player');
+
+const lines = [3, -1];
+// Keep the arc pitch independent of battery and network updates.
+const dots = Array.from({length:4}, (_,i)=>{
+ const angle = (i-1.5)*(4+3)/19;
+ const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+ dot.setAttribute('cx',60+32*Math.sin(angle));
+ dot.setAttribute('cy',60+32*Math.cos(angle));
+ dot.setAttribute('r',2*32/19);
+ $('signal').append(dot);
+ return dot;
+});
+function showStatus() {
+ const index = $('line').selectedIndex;
+ const bars = lines[index];
+ $('bars').value = bars;
+ $('line-status').textContent = $('line').value+' · '+$('bars').selectedOptions[0].text;
+ $('signal').style.display = bars<0?'none':'';
+ $('service').textContent = bars===-1?'−':bars===-2?'?':'';
+ dots.forEach((dot,i)=>{
+  dot.setAttribute('fill',i<bars?'white':'none');
+  dot.setAttribute('stroke',i<bars?'none':'white');
+ });
+ const online = $('wifi').checked;
+ $('wifi-mark').style.display = online?'':'none';
+ $('wifi-status').textContent = online?'Wi-Fi 已连接':'Wi-Fi 已断开';
+}
+function showBattery() {
+ const unknown = $('unknown').checked;
+ const percent = $('battery').valueAsNumber;
+ $('battery').disabled = unknown;
+ $('battery').setAttribute('aria-valuetext',unknown?'未知':percent+'%');
+ $('track').setAttribute('stroke-dasharray',unknown?'20 10':'none');
+ $('charge').setAttribute('stroke-dasharray',percent+' '+(100-percent));
+ $('charge').style.display = unknown?'none':'';
+ $('power-status').textContent = unknown?'电量未知':'电量 '+percent+'%';
+}
+$('bars').onchange = () => {
+ lines[$('line').selectedIndex] = Number($('bars').value);
+ showStatus();
+};
+for(const id of ['line','wifi']) $(id).onchange = showStatus;
+$('unknown').onchange = showBattery;
+$('battery').oninput = showBattery;
+showStatus();
+showBattery();
+</script>
+</html>
